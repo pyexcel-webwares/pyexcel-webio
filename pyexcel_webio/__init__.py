@@ -316,7 +316,7 @@ def _make_response(content, file_type,
     if hasattr(content, "read"):
         content = content.read()
     if file_name:
-        if not file_name.endswith(file_type):
+        if not file_name.lower().endswith("." + file_type.lower()):
             file_name = "%s.%s" % (file_name, file_type)
     return __excel_response_func__(
         content,

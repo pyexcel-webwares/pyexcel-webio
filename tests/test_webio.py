@@ -418,3 +418,19 @@ class TestBookResponseFromDataBase:
         expected.update({
             'signature2': [['A', 'B', 'C'], [1, 2, 3], [4, 5, 6]]})
         assert book.to_dict() == expected
+
+
+def test_download_file_extension():
+    def filename(content, **kwargs):
+        return kwargs['file_name']
+
+    webio.init_webio(filename)
+    try:
+        for name, expected in [('pricescsv', 'pricescsv.csv'),
+                               ('prices.CSV', 'prices.CSV'),
+                               ('prices.csv', 'prices.csv')]:
+            response = webio.make_response_from_array(
+                [['item', 'price']], 'csv', file_name=name)
+            eq_(response, expected)
+    finally:
+        webio.init_webio(dumpy_response)
